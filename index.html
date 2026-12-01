@@ -55,6 +55,9 @@
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
       --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.08);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --header-blur-top: rgba(236, 238, 240, 0.9);
+      --header-blur-mid: rgba(236, 238, 240, 0.68);
+
     }
 
     .dark {
@@ -89,6 +92,9 @@
       --caution-border: rgba(229, 169, 60, 0.30);
       --shadow-sm: none;
       --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --header-blur-top: rgba(14, 14, 16, 0.9);
+      --header-blur-mid: rgba(14, 14, 16, 0.68);
+      
     }
 
     * {
@@ -371,6 +377,32 @@
     .gemini-menu-btn:hover .gemini-line-3 {
       transform: translateX(1.5px);
     }
+      .top-header-backdrop::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: -14px;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(
+        to bottom,
+        var(--header-blur-top) 0%,
+        var(--header-blur-mid) 72%,
+        transparent 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+      transition: opacity 200ms var(--ease);
+    }
+
+    .top-header-backdrop.is-scrolled::before {
+      opacity: 1;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col text-[14px] leading-5 overflow-x-hidden">
@@ -388,7 +420,8 @@
   <div id="profile-backdrop" class="hidden fixed inset-0 z-40" style="background-color: rgba(0, 0, 0, 0.35); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);"></div>
 
   <!-- ===================== BARRA SUPERIOR FLUTUANTE (ESTRUTURA GEOMÉTRICA) ===================== -->
-  <header class="sticky top-0 z-40 px-3 sm:px-4 pt-3 pb-2">
+  <header id="top-header" class="top-header-backdrop sticky top-0 z-40 px-3 sm:px-4 pt-3 pb-2">
+
     <div
       id="top-floating-bar"
       class="w-full min-h-[64px] px-4 sm:px-6 py-2 rounded-[20px] surface-card flex items-center justify-between gap-4 lg:gap-6"
@@ -4834,6 +4867,13 @@ Não escreva texto antes nem depois do bloco JSON.`;
     showView("dashboard");
     renderDashboard();
     moveTopNavPill("dashboard", true);
+        const topHeader = document.getElementById("top-header");
+    function syncTopHeaderBlur() {
+      if (!topHeader) return;
+      topHeader.classList.toggle("is-scrolled", window.scrollY > 4);
+    }
+    window.addEventListener("scroll", syncTopHeaderBlur, { passive: true });
+    syncTopHeaderBlur();
   </script>
 </body>
 </html>
