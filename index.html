@@ -1256,38 +1256,26 @@
           </div>
         </div>
 
-        <!-- Distribuição horizontal: Conteúdo à esquerda | Subtópicos à direita -->
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
-          <!-- Coluna esquerda: Leitura / Edição -->
-          <div class="xl:col-span-8 xl:pr-8 xl:border-r space-y-4" style="border-color: var(--border);">
-            <div id="topic-content-display" class="text-[15px] leading-[1.75] whitespace-pre-line" style="color: var(--text-primary);"></div>
+        <!-- Área de leitura / edição em largura total -->
+        <div class="w-full space-y-4">
+          <div id="topic-content-display" class="text-[15px] leading-[1.75] whitespace-pre-line" style="color: var(--text-primary);"></div>
 
-            <div id="topic-content-editor-wrap" class="hidden space-y-3">
-              <textarea
-                id="topic-content-textarea"
-                rows="14"
-                placeholder="Escreva ou cole aqui o resumo, conceitos, artigos ou anotações deste tópico..."
-                class="w-full rounded-xl p-4 text-[14px] leading-6 border resize-y bg-transparent"
-                style="border-color: var(--border-strong); color: var(--text-primary);"
-              ></textarea>
-              <div class="flex items-center justify-end gap-2">
-                <button id="btn-cancel-topic-content" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-ghost">
-                  Cancelar
-                </button>
-                <button id="btn-save-topic-content" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-primary">
-                  Salvar conteúdo
-                </button>
-              </div>
+          <div id="topic-content-editor-wrap" class="hidden space-y-3">
+            <textarea
+              id="topic-content-textarea"
+              rows="14"
+              placeholder="Escreva ou cole aqui o resumo, conceitos, artigos ou anotações deste tópico..."
+              class="w-full rounded-xl p-4 text-[14px] leading-6 border resize-y bg-transparent"
+              style="border-color: var(--border-strong); color: var(--text-primary);"
+            ></textarea>
+            <div class="flex items-center justify-end gap-2">
+              <button id="btn-cancel-topic-content" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-ghost">
+                Cancelar
+              </button>
+              <button id="btn-save-topic-content" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-primary">
+                Salvar conteúdo
+              </button>
             </div>
-          </div>
-
-          <!-- Coluna direita: Subtópicos -->
-          <div class="xl:col-span-4 space-y-3">
-            <div class="flex items-baseline justify-between gap-2 pb-2 border-b" style="border-color: var(--border);">
-              <h3 class="text-[14px] font-medium" style="color: var(--text-primary);">Subtópicos do edital</h3>
-              <span class="font-mono text-[11px]" style="color: var(--text-muted);">Gerar questões</span>
-            </div>
-            <div id="topic-subtopics-list" class="divide-y" style="border-color: var(--border);"></div>
           </div>
         </div>
       </section>
@@ -3394,27 +3382,12 @@
         el.topicContentDisplay.textContent = "Nenhum conteúdo adicionado para este tópico ainda. Clique em \"Editar conteúdo\" para escrever ou colar suas anotações.";
       }
 
-      // Lista os subtópicos pertencentes a este tópico
-      el.topicSubtopicsList.innerHTML = "";
-      const disc = SYLLABUS.find(d => d.id === meta.disciplineId);
-      const topicObj = disc?.topics.find(t => t.id === meta.id);
-      if (topicObj && topicObj.subtopics.length > 0) {
-        topicObj.subtopics.forEach(sub => {
-          const savedCount = getNotebooksForItem(sub.id).length;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "w-full text-left px-4 py-3 rounded-xl border flex items-center justify-between gap-3 transition-colors btn-ghost";
-          btn.style.borderColor = "var(--border)";
-          btn.innerHTML = `
-            <div class="flex items-baseline gap-2.5 min-w-0">
-              <span class="font-mono text-[12px] tabular shrink-0" style="color: var(--accent);">${sub.code}</span>
-              <span class="text-[13.5px] font-medium truncate" style="color: var(--text-primary);">${sub.title}</span>
-            </div>
-            <span class="font-mono text-[11px] shrink-0" style="color: var(--text-muted);">${savedCount > 0 ? `${savedCount} ${savedCount === 1 ? "caderno" : "cadernos"}` : "Gerar questões →"}</span>
-          `;
-          btn.addEventListener("click", () => selectSyllabusItem(sub.id));
-          el.topicSubtopicsList.appendChild(btn);
-        });
+     if (savedText) {
+        el.topicContentDisplay.style.color = "var(--text-primary)";
+        el.topicContentDisplay.textContent = savedText;
+      } else {
+        el.topicContentDisplay.style.color = "var(--text-muted)";
+        el.topicContentDisplay.textContent = "Nenhum conteúdo adicionado para este tópico ainda. Clique em \"Editar conteúdo\" para escrever ou colar suas anotações.";
       }
     }
 
