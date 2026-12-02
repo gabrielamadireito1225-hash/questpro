@@ -1518,13 +1518,13 @@
             </div>
           </div>
 
-          <!-- Distribuição horizontal: Enunciado à esquerda | Alternativas e resultado à direita -->
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
-            <div id="q-enunciado" class="xl:col-span-6 xl:pr-8 xl:border-r text-[15px] sm:text-[16px] leading-[1.75] font-normal whitespace-pre-line" style="color: var(--text-primary); border-color: var(--border);">
+<!-- Bloco do comando + alternativas (em coluna, dentro do cartão branco) -->
+          <div class="surface-card rounded-2xl p-5 sm:p-7 space-y-6 w-full [&:has(#q-enunciado.hidden)]:hidden">
+            <div id="q-enunciado" class="w-full text-[15px] sm:text-[16px] leading-[1.75] font-normal whitespace-pre-line" style="color: var(--text-primary);">
               Carregando questão
             </div>
 
-            <div class="xl:col-span-6 space-y-4">
+            <div class="space-y-4 w-full">
               <div id="q-options-list" class="space-y-2.5 w-full"></div>
 
               <!-- Faixa compacta de resultado após responder -->
