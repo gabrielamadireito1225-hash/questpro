@@ -404,6 +404,28 @@
     .top-header-backdrop.is-scrolled::before {
       opacity: 1;
     }
+    /* Alça de redimensionamento da barra lateral (desktop) */
+    .sidebar-resizer {
+      position: absolute;
+      top: 0;
+      right: -3px;
+      width: 6px;
+      height: 100%;
+      cursor: col-resize;
+      z-index: 30;
+      transition: background-color 150ms var(--ease);
+    }
+    .sidebar-resizer:hover,
+    .sidebar-resizer.is-resizing {
+      background-color: var(--accent);
+      opacity: 0.45;
+    }
+    .sidebar-panel.desktop-collapsed .sidebar-resizer {
+      display: none;
+    }
+    .sidebar-panel.is-resizing {
+      transition: none !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col text-[14px] leading-5 overflow-x-hidden">
@@ -884,6 +906,8 @@
           </nav>
         </div>
       </div>
+      <!-- Alça para redimensionar a largura da barra lateral no desktop -->
+      <div id="sidebar-resizer" class="sidebar-resizer hidden lg:block" title="Arraste para ajustar a largura (duplo clique para restaurar)"></div>
     </aside>
 
     <!-- ===================== ÁREA PRINCIPAL ===================== -->
@@ -5087,6 +5111,87 @@ Não escreva texto antes nem depois do bloco JSON.`;
     }
     window.addEventListener("scroll", syncTopHeaderBlur, { passive: true });
     syncTopHeaderBlur();
+    // Redimensionamento horizontal da barra lateral (desktop)
+    (function initSidebarResizer() {
+      const sidebar = document.getElementById("sidebar");
+      const resizer = document.getElementById("sidebar-resizer");
+      if (!sidebar || !resizer) return;
+
+      const WIDTH_KEY = "edital_master_sidebar_width_v1";
+      const MIN_WIDTH = 272;      // Largura padrão mínima
+      const MAX_WIDTH_CAP = 520;  // Largura máxima da sidebar
+      const MIN_MAIN_WIDTH = 480; // Espaço mínimo garantido para a área principal
+
+      function getMaxWidth() {
+        return Math.max(MIN_WIDTH, Math.min(MAX_WIDTH_CAP, window.innerWidth - MIN_MAIN_WIDTH));
+      }
+
+      function applySidebarWidth(px) {
+        if (window.innerWidth < 1024) {
+          sidebar.style.width = "";
+          return;
+        }
+        const clamped = Math.round(Math.min(getMaxWidth(), Math.max(MIN_WIDTH, px)));
+        sidebar.style.width = `${clamped}px`;
+      }
+
+      let savedWidth = MIN_WIDTH;
+      try {
+        const stored = Number(localStorage.getItem(WIDTH_KEY));
+        if (stored && stored >= MIN_WIDTH) savedWidth = stored;
+      } catch (e) {}
+      applySidebarWidth(savedWidth);
+
+      let dragging = false;
+      let startX = 0;
+      let startW = MIN_WIDTH;
+
+      resizer.addEventListener("mousedown", (e) => {
+        if (window.innerWidth < 1024 || sidebar.classList.contains("desktop-collapsed")) return;
+        e.preventDefault();
+        dragging = true;
+        startX = e.clientX;
+        startW = sidebar.getBoundingClientRect().width;
+        sidebar.classList.add("is-resizing");
+        resizer.classList.add("is-resizing");
+        document.body.style.cursor = "col-resize";
+        document.body.style.userSelect = "none";
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!dragging) return;
+        applySidebarWidth(startW + (e.clientX - startX));
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!dragging) return;
+        dragging = false;
+        sidebar.classList.remove("is-resizing");
+        resizer.classList.remove("is-resizing");
+        document.body.style.cursor = "";
+        document.body.style.userSelect = "";
+        const finalWidth = Math.round(sidebar.getBoundingClientRect().width);
+        savedWidth = finalWidth;
+        try { localStorage.setItem(WIDTH_KEY, String(finalWidth)); } catch (e) {}
+      });
+
+      // Duplo clique na linha divisória volta para a largura padrão (272px)
+      resizer.addEventListener("dblclick", () => {
+        savedWidth = MIN_WIDTH;
+        applySidebarWidth(MIN_WIDTH);
+        try { localStorage.setItem(WIDTH_KEY, String(MIN_WIDTH)); } catch (e) {}
+      });
+
+      // Reajusta automaticamente se o usuário diminuir a janela do navegador
+      window.addEventListener("resize", () => {
+        if (window.innerWidth < 1024) {
+          sidebar.style.width = "";
+        } else {
+          applySidebarWidth(savedWidth);
+        }
+      });
+    })();
+    
   </script>
 </body>
 </html>
