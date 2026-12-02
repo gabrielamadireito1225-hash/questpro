@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -1665,6 +1666,11 @@
         <button id="confirm-ok-btn" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-primary">Confirmar</button>
       </div>
     </div>
+  </div>
+
+    <!-- ===================== ANIMAÇÃO CONFETE (LOTTIE) ===================== -->
+  <div id="confetti-overlay" class="hidden fixed inset-0 z-[70] pointer-events-none flex items-center justify-center overflow-hidden">
+    <div id="confetti-lottie" class="w-full h-full"></div>
   </div>
 
   <!-- ===================== TOAST ===================== -->
@@ -4360,6 +4366,52 @@ Não escreva texto antes nem depois do bloco JSON.`;
       return false;
     }
 
+    let activeConfettiAnim = null;
+    function playConfettiAnimation() {
+      const overlay = document.getElementById("confetti-overlay");
+      const container = document.getElementById("confetti-lottie");
+      if (!overlay || !container || typeof lottie === "undefined") return;
+
+      if (activeConfettiAnim) {
+        activeConfettiAnim.destroy();
+        activeConfettiAnim = null;
+      }
+      container.innerHTML = "";
+      overlay.classList.remove("hidden");
+
+      try {
+        activeConfettiAnim = lottie.loadAnimation({
+          container,
+          renderer: "svg",
+          loop: false,
+          autoplay: true,
+          path: "./Confetti.json",
+          rendererSettings: {
+            preserveAspectRatio: "xMidYMid slice"
+          }
+        });
+
+        activeConfettiAnim.addEventListener("complete", () => {
+          overlay.classList.add("hidden");
+          if (activeConfettiAnim) {
+            activeConfettiAnim.destroy();
+            activeConfettiAnim = null;
+          }
+        });
+      } catch (e) {
+        overlay.classList.add("hidden");
+      }
+    }
+
+    function checkNotebookCompletion(nb, hadPendingBefore) {
+      if (!hadPendingBefore) return;
+      const stats = getNotebookStats(nb);
+      if (stats.total > 0 && stats.pending === 0) {
+        playConfettiAnimation();
+        showToast(`Caderno concluído · ${stats.accuracy}% de acerto`);
+      }
+    }
+
     function revealCurrentKey() {
       const nb = getActiveNotebook();
       if (!nb) return;
@@ -4367,11 +4419,13 @@ Não escreva texto antes nem depois do bloco JSON.`;
       const realIdx = visibleIndices[state.currentQIndex];
       if (nb.answers[realIdx]) return;
 
+      const hadPendingBefore = getNotebookStats(nb).pending > 0;
       nb.answers[realIdx] = { selected: null, status: "revealed" };
       nb.updatedAt = Date.now();
       saveStorage();
       renderExamView();
       renderSyllabusTree();
+      checkNotebookCompletion(nb, hadPendingBefore);
     }
 
     function submitCurrentAnswer() {
@@ -4383,6 +4437,7 @@ Não escreva texto antes nem depois do bloco JSON.`;
       if (nb.answers?.[realIdx]) return;
       const q = nb.questions[realIdx];
 
+      const hadPendingBefore = getNotebookStats(nb).pending > 0;
       nb.answers[realIdx] = {
         selected: state.tempSelected,
         status: state.tempSelected === q.gabarito ? "correct" : "wrong"
@@ -4391,6 +4446,7 @@ Não escreva texto antes nem depois do bloco JSON.`;
       saveStorage();
       renderExamView();
       renderSyllabusTree();
+      checkNotebookCompletion(nb, hadPendingBefore);
     }
 
     function initExamSwipe() {
