@@ -404,7 +404,7 @@
     .top-header-backdrop.is-scrolled::before {
       opacity: 1;
     }
-    /* Alça de redimensionamento da barra lateral (desktop) */
+   /* Alça de redimensionamento da barra lateral (desktop) */
     .sidebar-resizer {
       position: absolute;
       top: 0;
@@ -413,11 +413,6 @@
       height: 100%;
       cursor: ew-resize;
       z-index: 30;
-      transition: background-color 150ms var(--ease);
-    }
-    .sidebar-resizer:hover,
-    .sidebar-resizer.is-resizing {
-      background-color: var(--border-strong);
     }
     .sidebar-panel.desktop-collapsed .sidebar-resizer {
       display: none;
