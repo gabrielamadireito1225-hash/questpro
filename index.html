@@ -3234,7 +3234,7 @@
     // =========================================================================
     function getNavTabForView(viewName) {
       if (viewName === "dashboard") return "dashboard";
-      if (viewName === "notebooks" || viewName === "generator" || viewName === "exam") return "estudos";
+      if (viewName === "notebooks" || viewName === "generator" || viewName === "exam" || viewName === "topic-content") return "estudos";
       if (viewName === "flashcards") return "flashcards";
       if (viewName === "grifos") return "grifos";
       if (viewName === "guias") return "guias";
@@ -3279,6 +3279,7 @@
       if (el.viewFlashcards) el.viewFlashcards.classList.toggle("hidden", viewName !== "flashcards");
       if (el.viewGrifos) el.viewGrifos.classList.toggle("hidden", viewName !== "grifos");
       if (el.viewGuias) el.viewGuias.classList.toggle("hidden", viewName !== "guias");
+      if (el.viewTopicContent) el.viewTopicContent.classList.toggle("hidden", viewName !== "topic-content");
       el.viewGenerator.classList.toggle("hidden", viewName !== "generator");
       el.viewExam.classList.toggle("hidden", viewName !== "exam");
 
@@ -3340,13 +3341,116 @@
       renderSyllabusTree();
     }
 
+    const TOPIC_CONTENT_KEY = "questpro_topic_contents_v1";
+
+    function loadTopicContents() {
+      try {
+        return JSON.parse(localStorage.getItem(TOPIC_CONTENT_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveTopicContent(topicId, text) {
+      const all = loadTopicContents();
+      all[topicId] = text;
+      try {
+        localStorage.setItem(TOPIC_CONTENT_KEY, JSON.stringify(all));
+      } catch (e) {}
+    }
+
+    function renderTopicContentView(meta) {
+      el.topicBreadcrumb.innerHTML = `<span>${meta.disciplineShort}</span><span>/</span><span style="color: var(--text-primary);">${meta.code}. ${meta.title}</span>`;
+      el.topicCodeChip.textContent = `${meta.code}.`;
+      el.topicTitle.textContent = meta.title;
+
+      const allContents = loadTopicContents();
+      const savedText = (allContents[meta.id] || "").trim();
+
+      el.topicContentEditorWrap.classList.add("hidden");
+      el.topicContentDisplay.classList.remove("hidden");
+      el.btnEditTopicContent.classList.remove("hidden");
+
+      if (savedText) {
+        el.topicContentDisplay.style.color = "var(--text-primary)";
+        el.topicContentDisplay.textContent = savedText;
+      } else {
+        el.topicContentDisplay.style.color = "var(--text-muted)";
+        el.topicContentDisplay.textContent = "Nenhum conteúdo adicionado para este tópico ainda. Clique em \"Editar conteúdo\" para escrever ou colar suas anotações.";
+      }
+
+      // Lista os subtópicos pertencentes a este tópico
+      el.topicSubtopicsList.innerHTML = "";
+      const disc = SYLLABUS.find(d => d.id === meta.disciplineId);
+      const topicObj = disc?.topics.find(t => t.id === meta.id);
+      if (topicObj && topicObj.subtopics.length > 0) {
+        topicObj.subtopics.forEach(sub => {
+          const savedCount = getNotebooksForItem(sub.id).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "w-full text-left px-4 py-3 rounded-xl border flex items-center justify-between gap-3 transition-colors btn-ghost";
+          btn.style.borderColor = "var(--border)";
+          btn.innerHTML = `
+            <div class="flex items-baseline gap-2.5 min-w-0">
+              <span class="font-mono text-[12px] tabular shrink-0" style="color: var(--accent);">${sub.code}</span>
+              <span class="text-[13.5px] font-medium truncate" style="color: var(--text-primary);">${sub.title}</span>
+            </div>
+            <span class="font-mono text-[11px] shrink-0" style="color: var(--text-muted);">${savedCount > 0 ? `${savedCount} ${savedCount === 1 ? "caderno" : "cadernos"}` : "Gerar questões →"}</span>
+          `;
+          btn.addEventListener("click", () => selectSyllabusItem(sub.id));
+          el.topicSubtopicsList.appendChild(btn);
+        });
+      }
+    }
+
+    if (el.btnEditTopicContent) {
+      el.btnEditTopicContent.addEventListener("click", () => {
+        const allContents = loadTopicContents();
+        el.topicContentTextarea.value = allContents[state.activeItemId] || "";
+        el.topicContentDisplay.classList.add("hidden");
+        el.btnEditTopicContent.classList.add("hidden");
+        el.topicContentEditorWrap.classList.remove("hidden");
+        el.topicContentTextarea.focus();
+      });
+    }
+
+    if (el.btnCancelTopicContent) {
+      el.btnCancelTopicContent.addEventListener("click", () => {
+        const meta = ITEM_INDEX[state.activeItemId];
+        if (meta) renderTopicContentView(meta);
+      });
+    }
+
+    if (el.btnSaveTopicContent) {
+      el.btnSaveTopicContent.addEventListener("click", () => {
+        if (!state.activeItemId) return;
+        saveTopicContent(state.activeItemId, el.topicContentTextarea.value);
+        const meta = ITEM_INDEX[state.activeItemId];
+        if (meta) renderTopicContentView(meta);
+        showToast("Conteúdo salvo");
+      });
+    }
+
     function selectSyllabusItem(itemId, forceGeneratorScreen = false) {
+      const meta = ITEM_INDEX[itemId];
+      if (!meta) return;
+
       state.activeItemId = itemId;
       state.filterWrongOnly = false;
       state.currentQIndex = 0;
       state.tempSelected = null;
       closeMobileSidebar();
 
+      // Tópico principal abre a tela de Conteúdo (nunca o gerador de prompt)
+      if (meta.type === "topic") {
+        state.activeNotebookId = null;
+        showView("topic-content");
+        renderTopicContentView(meta);
+        renderSyllabusTree();
+        return;
+      }
+
+      // Subtópico abre caderno salvo ou gerador de prompt
       const existing = getNotebooksForItem(itemId);
       if (existing.length > 0 && !forceGeneratorScreen) {
         state.activeNotebookId = existing[0].id;
