@@ -1238,17 +1238,14 @@
       </section>
       
 <!-- ==================== VIEW 1F: CONTEÚDO DO TÓPICO ==================== -->
-      <section id="view-topic-content" class="hidden space-y-6 view-enter max-w-[920px] mx-auto">
-        <div id="topic-breadcrumb" class="text-[13px] font-normal flex flex-wrap items-center gap-2" style="color: var(--text-muted);"></div>
+      <section id="view-topic-content" class="hidden space-y-6 view-enter w-full">
+        <div class="pb-5 border-b space-y-3" style="border-color: var(--border);">
+          <div id="topic-breadcrumb" class="text-[13px] font-normal flex flex-wrap items-center gap-2" style="color: var(--text-muted);"></div>
 
-        <div class="surface-card rounded-2xl p-6 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b" style="border-color: var(--border);">
-            <div class="space-y-2">
-              <div class="flex items-center gap-2">
-                <span id="topic-code-chip" class="keycap px-2 py-0.5 text-[12px] font-medium">1</span>
-                <span class="text-[12px]" style="color: var(--text-muted);">Conteúdo do tópico</span>
-              </div>
-              <h2 id="topic-title" class="text-[22px] leading-[1.25] font-medium" style="color: var(--text-primary);">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <span id="topic-code-chip" class="keycap px-2 py-0.5 text-[12px] font-medium shrink-0">1.</span>
+              <h2 id="topic-title" class="text-[22px] leading-[1.25] font-medium truncate" style="color: var(--text-primary);">
                 Título do tópico
               </h2>
             </div>
@@ -1257,187 +1254,200 @@
               Editar conteúdo
             </button>
           </div>
-
-          <!-- Modo leitura -->
-          <div id="topic-content-display" class="text-[15px] leading-[1.75] whitespace-pre-line" style="color: var(--text-primary);"></div>
-
-          <!-- Modo edição -->
-          <div id="topic-content-editor-wrap" class="hidden space-y-3">
-            <textarea
-              id="topic-content-textarea"
-              rows="12"
-              placeholder="Escreva ou cole aqui o resumo, conceitos, artigos ou anotações deste tópico..."
-              class="w-full rounded-xl p-4 text-[14px] leading-6 border resize-y"
-              style="background-color: var(--bg-raised); border-color: var(--border-strong); color: var(--text-primary);"
-            ></textarea>
-            <div class="flex items-center justify-end gap-2">
-              <button id="btn-cancel-topic-content" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-ghost">
-                Cancelar
-              </button>
-              <button id="btn-save-topic-content" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-primary">
-                Salvar conteúdo
-              </button>
-            </div>
-          </div>
         </div>
 
-        <!-- Lista de subtópicos para ir direto ao gerador de questões -->
-        <div class="surface-card rounded-2xl p-6 space-y-3">
-          <div class="flex items-baseline justify-between gap-2">
-            <h3 class="text-[15px] font-medium" style="color: var(--text-primary);">Subtópicos para gerar questões</h3>
-            <span class="font-mono text-[11px]" style="color: var(--text-muted);">Clique para abrir o gerador</span>
+        <!-- Distribuição horizontal: Conteúdo à esquerda | Subtópicos à direita -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+          <!-- Coluna esquerda: Leitura / Edição -->
+          <div class="xl:col-span-8 xl:pr-8 xl:border-r space-y-4" style="border-color: var(--border);">
+            <div id="topic-content-display" class="text-[15px] leading-[1.75] whitespace-pre-line" style="color: var(--text-primary);"></div>
+
+            <div id="topic-content-editor-wrap" class="hidden space-y-3">
+              <textarea
+                id="topic-content-textarea"
+                rows="14"
+                placeholder="Escreva ou cole aqui o resumo, conceitos, artigos ou anotações deste tópico..."
+                class="w-full rounded-xl p-4 text-[14px] leading-6 border resize-y bg-transparent"
+                style="border-color: var(--border-strong); color: var(--text-primary);"
+              ></textarea>
+              <div class="flex items-center justify-end gap-2">
+                <button id="btn-cancel-topic-content" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-ghost">
+                  Cancelar
+                </button>
+                <button id="btn-save-topic-content" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-primary">
+                  Salvar conteúdo
+                </button>
+              </div>
+            </div>
           </div>
-          <div id="topic-subtopics-list" class="space-y-2"></div>
+
+          <!-- Coluna direita: Subtópicos -->
+          <div class="xl:col-span-4 space-y-3">
+            <div class="flex items-baseline justify-between gap-2 pb-2 border-b" style="border-color: var(--border);">
+              <h3 class="text-[14px] font-medium" style="color: var(--text-primary);">Subtópicos do edital</h3>
+              <span class="font-mono text-[11px]" style="color: var(--text-muted);">Gerar questões</span>
+            </div>
+            <div id="topic-subtopics-list" class="divide-y" style="border-color: var(--border);"></div>
+          </div>
         </div>
       </section>
       
-      <!-- ==================== VIEW 2: CONFIGURAÇÃO / GERADOR SEM API ==================== -->
-      <section id="view-generator" class="hidden space-y-6 view-enter max-w-[760px] mx-auto">
-        <div id="gen-breadcrumb" class="text-[13px] font-normal flex flex-wrap items-center gap-2" style="color: var(--text-muted);"></div>
+<!-- ==================== VIEW 2: CONFIGURAÇÃO / GERADOR SEM API ==================== -->
+      <section id="view-generator" class="hidden space-y-6 view-enter w-full">
+        <div id="gen-setup-card" class="space-y-6">
+          <!-- Cabeçalho + Seletores na horizontal -->
+          <div class="pb-6 border-b space-y-5" style="border-color: var(--border);">
+            <div id="gen-breadcrumb" class="text-[13px] font-normal flex flex-wrap items-center gap-2" style="color: var(--text-muted);"></div>
 
-        <div id="gen-setup-card" class="surface-card rounded-2xl p-6 space-y-6">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2">
-              <span id="gen-code-chip" class="keycap px-2 py-0.5 text-[12px] font-medium">1.1</span>
-              <span id="gen-type-badge" class="text-[12px] font-normal" style="color: var(--text-muted);">Subtópico específico</span>
+            <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
+              <div class="space-y-2 min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span id="gen-code-chip" class="keycap px-2 py-0.5 text-[12px] font-medium">1.1</span>
+                  <span id="gen-type-badge" class="text-[12px] font-normal" style="color: var(--text-muted);">Subtópico específico</span>
+                </div>
+                <h2 id="gen-title" class="text-[22px] leading-[1.25] font-medium" style="color: var(--text-primary);">
+                  Título do assunto
+                </h2>
+                <p id="gen-subtitle" class="text-[14px] leading-6 max-w-2xl" style="color: var(--text-secondary);">
+                  Configure o caderno, copie o prompt pronto para colar na sua conta do Gemini e importe a resposta ao lado.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 shrink-0 xl:w-[480px]">
+                <div class="space-y-1.5">
+                  <label for="select-banca" class="block text-[12px] font-medium" style="color: var(--text-secondary);">
+                    Estilo de banca
+                  </label>
+                  <select id="select-banca" class="w-full h-9 rounded-lg px-3 text-[13px] border bg-transparent transition-colors" style="border-color: var(--border-strong); color: var(--text-primary);">
+                    <option value="Padrão Concurso Misto">Padrão Concurso Misto</option>
+                    <option value="Estilo FGV">Estilo FGV</option>
+                    <option value="Estilo FCC">Estilo FCC</option>
+                    <option value="Estilo IDECAN">Estilo IDECAN</option>
+                  </select>
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="select-nivel" class="block text-[12px] font-medium" style="color: var(--text-secondary);">
+                    Nível da prova
+                  </label>
+                  <select id="select-nivel" class="w-full h-9 rounded-lg px-3 text-[13px] border bg-transparent transition-colors" style="border-color: var(--border-strong); color: var(--text-primary);">
+                    <option value="Superior">Nível Superior</option>
+                    <option value="Médio">Nível Médio</option>
+                  </select>
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="select-qtd" class="block text-[12px] font-medium" style="color: var(--text-secondary);">
+                    Quantidade
+                  </label>
+                  <select id="select-qtd" class="w-full h-9 rounded-lg px-3 text-[13px] border bg-transparent transition-colors" style="border-color: var(--border-strong); color: var(--text-primary);">
+                    <option value="20">20 questões</option>
+                    <option value="10">10 questões</option>
+                  </select>
+                </div>
+              </div>
             </div>
-            <h2 id="gen-title" class="text-[22px] leading-[1.25] font-medium" style="color: var(--text-primary);">
-              Título do assunto
-            </h2>
-            <p id="gen-subtitle" class="text-[14px] leading-6" style="color: var(--text-secondary);">
-              Configure o caderno, copie o prompt pronto para colar na sua conta do Gemini e importe a resposta abaixo.
-            </p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="space-y-2">
-              <label for="select-banca" class="block text-[13px] font-medium" style="color: var(--text-primary);">
-                Estilo de banca
-              </label>
-              <select id="select-banca" class="w-full h-10 rounded-lg px-3 text-[14px] border transition-colors" style="background-color: var(--bg-raised); border-color: var(--border-strong); color: var(--text-primary);">
-                <option value="Padrão Concurso Misto">Padrão Concurso Misto</option>
-                <option value="Estilo FGV">Estilo FGV</option>
-                <option value="Estilo FCC">Estilo FCC</option>
-                <option value="Estilo IDECAN">Estilo IDECAN</option>
-              </select>
-            </div>
+          <!-- Distribuição horizontal: Passo 1 (Prompt) à esquerda | Passo 2 (Importar JSON) à direita -->
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">
+            <!-- Passo 1 -->
+            <div class="xl:pr-8 xl:border-r space-y-3" style="border-color: var(--border);">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border);">
+                <div class="flex items-center gap-2">
+                  <span class="keycap px-1.5 py-0.5 text-[11px] font-medium">Passo 1</span>
+                  <span class="text-[13px] font-medium" style="color: var(--text-primary);">Prompt para criar as questões no Gemini</span>
+                </div>
+              </div>
 
-            <div class="space-y-2">
-              <label for="select-nivel" class="block text-[13px] font-medium" style="color: var(--text-primary);">
-                Nível da prova
-              </label>
-              <select id="select-nivel" class="w-full h-10 rounded-lg px-3 text-[14px] border transition-colors" style="background-color: var(--bg-raised); border-color: var(--border-strong); color: var(--text-primary);">
-                <option value="Superior">Nível Superior</option>
-                <option value="Médio">Nível Médio</option>
-              </select>
-            </div>
+              <textarea
+                id="gen-prompt-preview"
+                rows="10"
+                readonly
+                aria-label="Prompt pronto para o Gemini"
+                class="w-full rounded-lg p-3 font-mono text-[12px] leading-5 border bg-transparent resize-y"
+                style="border-color: var(--border-strong); color: var(--text-secondary);"
+              ></textarea>
 
-            <div class="space-y-2">
-              <label for="select-qtd" class="block text-[13px] font-medium" style="color: var(--text-primary);">
-                Quantidade
-              </label>
-              <select id="select-qtd" class="w-full h-10 rounded-lg px-3 text-[14px] border transition-colors" style="background-color: var(--bg-raised); border-color: var(--border-strong); color: var(--text-primary);">
-                <option value="20">20 questões</option>
-                <option value="10">10 questões</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Passo 1: Prompt pronto para copiar e enviar ao Gemini -->
-          <div class="surface-raised rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="keycap px-1.5 py-0.5 text-[11px] font-medium">Passo 1</span>
-                <span class="text-[13px] font-medium" style="color: var(--text-primary);">Prompt para criar as questões no Gemini</span>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button id="btn-copy-prompt" type="button" class="h-10 px-4 rounded-lg text-[13px] font-medium btn-accent flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                  </svg>
+                  <span>Copiar prompt</span>
+                </button>
+                <button id="btn-copy-open-gemini" type="button" class="h-10 px-4 rounded-lg text-[13px] font-medium btn-secondary flex items-center gap-2">
+                  <span>Copiar e abrir Gemini</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </button>
               </div>
             </div>
 
-            <textarea
-              id="gen-prompt-preview"
-              rows="6"
-              readonly
-              aria-label="Prompt pronto para o Gemini"
-              class="w-full rounded-lg p-3 font-mono text-[12px] leading-5 border resize-y"
-              style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-secondary);"
-            ></textarea>
-
-            <div class="flex flex-wrap items-center gap-2 pt-1">
-              <button id="btn-copy-prompt" type="button" class="h-10 px-4 rounded-lg text-[13px] font-medium btn-accent flex items-center gap-2">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                </svg>
-                <span>Copiar prompt</span>
-              </button>
-              <button id="btn-copy-open-gemini" type="button" class="h-10 px-4 rounded-lg text-[13px] font-medium btn-secondary flex items-center gap-2">
-                <span>Copiar e abrir Gemini</span>
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Passo 2: Importar resposta do Gemini (colar JSON ou carregar arquivo) -->
-          <div class="surface-raised rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-2">
-                <span class="keycap px-1.5 py-0.5 text-[11px] font-medium">Passo 2</span>
-                <span class="text-[13px] font-medium" style="color: var(--text-primary);">Importar questões geradas pelo Gemini</span>
+            <!-- Passo 2 -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap pb-2 border-b" style="border-color: var(--border);">
+                <div class="flex items-center gap-2">
+                  <span class="keycap px-1.5 py-0.5 text-[11px] font-medium">Passo 2</span>
+                  <span class="text-[13px] font-medium" style="color: var(--text-primary);">Importar questões geradas pelo Gemini</span>
+                </div>
+                <button id="btn-import-json-file" type="button" class="h-7 px-2.5 rounded-lg text-[12px] font-medium btn-secondary flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  <span>Arquivo .json</span>
+                </button>
+                <input id="gen-json-file-input" type="file" accept="application/json,.json,.txt" class="hidden" />
               </div>
-              <button id="btn-import-json-file" type="button" class="h-8 px-3 rounded-lg text-[12px] font-medium btn-secondary flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="17 8 12 3 7 8" />
-                  <line x1="12" y1="3" x2="12" y2="15" />
-                </svg>
-                <span>Carregar arquivo .json</span>
-              </button>
-              <input id="gen-json-file-input" type="file" accept="application/json,.json,.txt" class="hidden" />
-            </div>
 
-            <textarea
-              id="gen-json-input"
-              rows="5"
-              spellcheck="false"
-              placeholder="Cole aqui o bloco JSON retornado pelo Gemini"
-              class="w-full rounded-lg p-3 font-mono text-[12px] leading-5 border transition-colors resize-y"
-              style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);"
-            ></textarea>
+              <textarea
+                id="gen-json-input"
+                rows="10"
+                spellcheck="false"
+                placeholder="Cole aqui o bloco JSON retornado pelo Gemini"
+                class="w-full rounded-lg p-3 font-mono text-[12px] leading-5 border bg-transparent transition-colors resize-y"
+                style="border-color: var(--border-strong); color: var(--text-primary);"
+              ></textarea>
 
-            <div id="gen-import-error" class="hidden rounded-lg border px-3 py-2 text-[12px]" style="background-color: var(--negative-soft); border-color: var(--negative-border); color: var(--negative);"></div>
+              <div id="gen-import-error" class="hidden rounded-lg border px-3 py-2 text-[12px]" style="background-color: var(--negative-soft); border-color: var(--negative-border); color: var(--negative);"></div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <button id="btn-import-json" type="button" class="h-10 px-5 rounded-lg text-[13px] font-medium btn-primary flex items-center gap-2">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <polyline points="9 15 11 17 15 13" />
-                </svg>
-                <span>Importar e abrir caderno</span>
-              </button>
-              <button id="btn-clear-json" type="button" class="h-9 px-3 rounded-lg text-[12px] font-normal btn-ghost">
-                Limpar campo
-              </button>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button id="btn-import-json" type="button" class="h-10 px-5 rounded-lg text-[13px] font-medium btn-primary flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <polyline points="9 15 11 17 15 13" />
+                  </svg>
+                  <span>Importar e abrir caderno</span>
+                </button>
+                <button id="btn-clear-json" type="button" class="h-9 px-3 rounded-lg text-[12px] font-normal btn-ghost">
+                  Limpar campo
+                </button>
+              </div>
             </div>
           </div>
 
-          <div id="gen-existing-wrap" class="hidden pt-4 border-t space-y-2" style="border-color: var(--border);">
+          <!-- Cadernos já salvos separados por linha -->
+          <div id="gen-existing-wrap" class="hidden pt-6 border-t space-y-3" style="border-color: var(--border);">
             <div class="flex items-center justify-between">
-              <span class="text-[12px] font-medium" style="color: var(--text-secondary);">Cadernos já salvos para este assunto</span>
+              <span class="text-[13px] font-medium" style="color: var(--text-secondary);">Cadernos já salvos para este assunto</span>
               <span id="gen-existing-count" class="font-mono text-[11px] tabular" style="color: var(--text-muted);"></span>
             </div>
-            <div id="gen-existing-list" class="space-y-2"></div>
+            <div id="gen-existing-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== VIEW 3: RESOLUÇÃO DO SIMULADO (LARGURA TOTAL) ==================== -->
-      <section id="view-exam" class="hidden space-y-5 view-enter w-full">
-        <!-- Cabeçalho do Caderno -->
-        <div class="surface-card rounded-xl p-5 space-y-4">
+     <!-- ==================== VIEW 3: RESOLUÇÃO DO SIMULADO (HORIZONTAL SEM FUNDO) ==================== -->
+      <section id="view-exam" class="hidden space-y-6 view-enter w-full">
+        <!-- Cabeçalho do Caderno (sem fundo retangular, apenas linha inferior) -->
+        <div class="pb-5 border-b space-y-4" style="border-color: var(--border);">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="space-y-1 min-w-0">
               <div id="exam-breadcrumb" class="text-[12px] font-normal truncate" style="color: var(--text-muted);"></div>
@@ -1454,7 +1464,7 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <select id="exam-notebook-switcher" aria-label="Selecionar caderno salvo deste assunto" class="hidden h-8 rounded-lg px-2.5 text-[12px] font-mono border transition-colors" style="background-color: var(--bg-raised); border-color: var(--border-strong); color: var(--text-primary);"></select>
+              <select id="exam-notebook-switcher" aria-label="Selecionar caderno salvo deste assunto" class="hidden h-8 rounded-lg px-2.5 text-[12px] font-mono border bg-transparent transition-colors" style="border-color: var(--border-strong); color: var(--text-primary);"></select>
               <button id="btn-filter-wrong" type="button" class="h-8 px-3 rounded-lg text-[13px] font-medium btn-secondary">
                 Revisar erradas
               </button>
@@ -1474,9 +1484,9 @@
           </div>
         </div>
 
-        <!-- Cartão da Questão em largura total (arrastável para o lado) -->
-        <article id="exam-question-card" class="surface-card rounded-xl p-5 sm:p-7 space-y-6 swipe-card w-full">
-          <!-- Barra superior da questão: Contador + Status + Ícones (Comentário e Folha) -->
+        <!-- Área da Questão sem fundo retangular (arrastável para o lado) -->
+        <article id="exam-question-card" class="space-y-6 swipe-card w-full">
+          <!-- Barra superior da questão -->
           <div id="q-top-bar" class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--border);">
             <div class="flex items-center gap-3">
               <span id="q-counter" class="font-mono text-[13px] font-medium tabular" style="color: var(--text-primary);">
@@ -1508,27 +1518,30 @@
             </div>
           </div>
 
-          <!-- Comando da questão ocupando 100% da largura -->
-          <div id="q-enunciado" class="w-full text-[15px] sm:text-[16px] leading-[1.7] font-normal whitespace-pre-line" style="color: var(--text-primary);">
-            Carregando questão
-          </div>
-
-          <!-- Alternativas A-E em largura total -->
-          <div id="q-options-list" class="space-y-2.5 w-full"></div>
-
-          <!-- Faixa compacta de resultado após responder -->
-          <div id="q-result-strip" class="hidden rounded-lg border px-4 py-3 flex flex-wrap items-center justify-between gap-3 view-enter">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span id="rs-icon" class="w-6 h-6 rounded-md flex items-center justify-center shrink-0"></span>
-              <span id="rs-text" class="text-[13px] font-medium"></span>
+          <!-- Distribuição horizontal: Enunciado à esquerda | Alternativas e resultado à direita -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+            <div id="q-enunciado" class="xl:col-span-6 xl:pr-8 xl:border-r text-[15px] sm:text-[16px] leading-[1.75] font-normal whitespace-pre-line" style="color: var(--text-primary); border-color: var(--border);">
+              Carregando questão
             </div>
-            <button id="rs-open-comment-btn" type="button" class="text-[13px] font-medium underline shrink-0" style="color: var(--accent);">
-              Ler comentário completo
-            </button>
+
+            <div class="xl:col-span-6 space-y-4">
+              <div id="q-options-list" class="space-y-2.5 w-full"></div>
+
+              <!-- Faixa compacta de resultado após responder -->
+              <div id="q-result-strip" class="hidden rounded-lg border px-4 py-3 flex flex-wrap items-center justify-between gap-3 view-enter">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span id="rs-icon" class="w-6 h-6 rounded-md flex items-center justify-center shrink-0"></span>
+                  <span id="rs-text" class="text-[13px] font-medium"></span>
+                </div>
+                <button id="rs-open-comment-btn" type="button" class="text-[13px] font-medium underline shrink-0" style="color: var(--accent);">
+                  Ler comentário completo
+                </button>
+              </div>
+            </div>
           </div>
 
-          <!-- Painel de Comentários (abre no lugar do cabeçalho da questão e das alternativas) -->
-          <div id="q-inline-comment-panel" class="hidden space-y-5 view-enter">
+          <!-- Painel de Comentários (distribuído na horizontal: Oficial à esquerda | Pessoal à direita) -->
+          <div id="q-inline-comment-panel" class="hidden space-y-6 view-enter">
             <div class="flex items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--border);">
               <div class="flex items-baseline gap-2.5">
                 <h3 class="text-[15px] font-medium" style="color: var(--text-primary);">Comentários da questão</h3>
@@ -1542,72 +1555,74 @@
               </button>
             </div>
 
-            <!-- Comentário oficial / Gabarito comentado -->
-            <div class="space-y-4">
-              <div id="comment-locked-state" class="surface-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p class="text-[13px] leading-5" style="color: var(--text-secondary);">
-                  Responda a questão ou consulte o gabarito para liberar o comentário oficial e a justificativa de cada alternativa.
-                </p>
-                <button id="drawer-reveal-key-btn" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-primary shrink-0">
-                  Ver gabarito
-                </button>
-              </div>
-
-              <div id="comment-content-state" class="hidden space-y-4">
-                <div id="comment-status-banner" class="rounded-xl border p-4 flex items-center gap-3">
-                  <span id="fb-icon" class="w-6 h-6 rounded-md flex items-center justify-center shrink-0"></span>
-                  <h4 id="fb-heading" class="text-[14px] font-medium"></h4>
-                </div>
-
-                <div class="surface-card rounded-xl p-4 space-y-3 text-[14px] leading-6" style="color: var(--text-secondary);">
-                  <p>
-                    <span class="font-medium" style="color: var(--text-primary);">Gabarito oficial:</span>
-                    <span id="fb-letter" class="font-mono font-medium ml-1" style="color: var(--text-primary);"></span>
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+              <!-- Comentário oficial (7 cols) -->
+              <div class="xl:col-span-7 xl:pr-8 xl:border-r space-y-4" style="border-color: var(--border);">
+                <div id="comment-locked-state" class="py-4 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-color: var(--border);">
+                  <p class="text-[13px] leading-5" style="color: var(--text-secondary);">
+                    Responda a questão ou consulte o gabarito para liberar o comentário oficial e a justificativa de cada alternativa.
                   </p>
-                  <p id="fb-comment" class="whitespace-pre-line"></p>
+                  <button id="drawer-reveal-key-btn" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-primary shrink-0">
+                    Ver gabarito
+                  </button>
                 </div>
 
-                <div class="surface-card rounded-xl p-4 text-[13px] leading-5 flex items-start gap-3">
-                  <svg class="w-4 h-4 mt-0.5 shrink-0" style="color: var(--caution);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M12 16v-4" />
-                    <path d="M12 8h.01" />
-                  </svg>
-                  <div class="space-y-1">
-                    <div class="text-[12px] font-medium" style="color: var(--text-primary);">Dica de banca</div>
-                    <div id="fb-tip-text" style="color: var(--text-secondary);"></div>
+                <div id="comment-content-state" class="hidden space-y-4">
+                  <div id="comment-status-banner" class="rounded-lg border p-3.5 flex items-center gap-3">
+                    <span id="fb-icon" class="w-6 h-6 rounded-md flex items-center justify-center shrink-0"></span>
+                    <h4 id="fb-heading" class="text-[14px] font-medium"></h4>
+                  </div>
+
+                  <div class="pb-4 border-b space-y-3 text-[14px] leading-6" style="border-color: var(--border); color: var(--text-secondary);">
+                    <p>
+                      <span class="font-medium" style="color: var(--text-primary);">Gabarito oficial:</span>
+                      <span id="fb-letter" class="font-mono font-medium ml-1" style="color: var(--text-primary);"></span>
+                    </p>
+                    <p id="fb-comment" class="whitespace-pre-line"></p>
+                  </div>
+
+                  <div class="text-[13px] leading-5 flex items-start gap-3">
+                    <svg class="w-4 h-4 mt-0.5 shrink-0" style="color: var(--caution);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 16v-4" />
+                      <path d="M12 8h.01" />
+                    </svg>
+                    <div class="space-y-1">
+                      <div class="text-[12px] font-medium" style="color: var(--text-primary);">Dica de banca</div>
+                      <div id="fb-tip-text" style="color: var(--text-secondary);"></div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Meus comentários / anotações pessoais -->
-            <div class="pt-4 border-t space-y-3" style="border-color: var(--border);">
-              <div class="flex items-baseline justify-between gap-2">
-                <h4 class="text-[13px] font-medium" style="color: var(--text-primary);">Meus comentários</h4>
-                <span id="user-comments-count" class="font-mono text-[11px] tabular" style="color: var(--text-muted);">0 comentários</span>
-              </div>
+              <!-- Meus comentários (5 cols) -->
+              <div class="xl:col-span-5 space-y-3">
+                <div class="flex items-baseline justify-between gap-2 pb-2 border-b" style="border-color: var(--border);">
+                  <h4 class="text-[13px] font-medium" style="color: var(--text-primary);">Meus comentários</h4>
+                  <span id="user-comments-count" class="font-mono text-[11px] tabular" style="color: var(--text-muted);">0 comentários</span>
+                </div>
 
-              <div id="user-comments-list" class="space-y-2"></div>
+                <div id="user-comments-list" class="space-y-2"></div>
 
-              <div class="space-y-2">
-                <textarea
-                  id="user-comment-input"
-                  rows="3"
-                  placeholder="Escreva seu comentário, resumo ou lembrete sobre esta questão"
-                  class="w-full rounded-lg p-3 text-[13px] leading-5 border transition-colors resize-y"
-                  style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);"
-                ></textarea>
-                <div class="flex items-center justify-end gap-2">
-                  <button id="btn-save-user-comment" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-primary">
-                    Salvar comentário
-                  </button>
+                <div class="space-y-2 pt-2">
+                  <textarea
+                    id="user-comment-input"
+                    rows="4"
+                    placeholder="Escreva seu comentário, resumo ou lembrete sobre esta questão"
+                    class="w-full rounded-lg p-3 text-[13px] leading-5 border bg-transparent transition-colors resize-y"
+                    style="border-color: var(--border-strong); color: var(--text-primary);"
+                  ></textarea>
+                  <div class="flex items-center justify-end gap-2">
+                    <button id="btn-save-user-comment" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-primary">
+                      Salvar comentário
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Rodapé de controle + dica de arrastar -->
+          <!-- Rodapé de controle -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border);">
             <div id="q-footer-answer-actions" class="flex flex-wrap items-center gap-2">
               <button id="btn-answer" type="button" disabled class="h-9 px-4 rounded-lg text-[13px] font-medium btn-accent disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
