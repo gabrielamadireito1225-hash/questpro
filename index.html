@@ -411,14 +411,13 @@
       right: -3px;
       width: 6px;
       height: 100%;
-      cursor: col-resize;
+      cursor: ew-resize;
       z-index: 30;
       transition: background-color 150ms var(--ease);
     }
     .sidebar-resizer:hover,
     .sidebar-resizer.is-resizing {
-      background-color: var(--accent);
-      opacity: 0.45;
+      background-color: var(--border-strong);
     }
     .sidebar-panel.desktop-collapsed .sidebar-resizer {
       display: none;
@@ -5154,7 +5153,7 @@ Não escreva texto antes nem depois do bloco JSON.`;
         startW = sidebar.getBoundingClientRect().width;
         sidebar.classList.add("is-resizing");
         resizer.classList.add("is-resizing");
-        document.body.style.cursor = "col-resize";
+        document.body.style.cursor = "ew-resize";
         document.body.style.userSelect = "none";
       });
 
