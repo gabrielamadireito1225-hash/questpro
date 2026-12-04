@@ -896,6 +896,30 @@
               Recolher
             </button>
           </div>
+          <!-- Mãe hierárquica do edital -->
+          <button
+            id="edital-root-btn"
+            type="button"
+            class="w-full flex items-center justify-between gap-2 px-2 py-2 mb-1 rounded-lg transition-colors btn-ghost"
+            title="Expandir ou recolher estrutura do concurso"
+          >
+            <span class="flex items-center gap-1.5 min-w-0">
+              <svg id="edital-root-chevron" class="w-3.5 h-3.5 chevron rotated shrink-0" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+              <span class="text-[12px] font-semibold tracking-wide uppercase truncate" style="color: var(--text-primary);">
+                PC ACRE 2026
+              </span>
+            </span>
+            <span
+              id="edital-total-questions"
+              class="font-mono text-[11px] tabular px-1.5 py-0.5 rounded shrink-0"
+              style="background-color: var(--bg-raised); color: var(--accent);"
+              title="Total de questões adicionadas no edital"
+            >
+              0 Q
+            </span>
+          </button>
           <nav id="syllabus-tree" class="space-y-1" aria-label="Árvore do edital">
             <!-- Renderizado via JS -->
           </nav>
