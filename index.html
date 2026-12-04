@@ -857,13 +857,29 @@
             <h2 class="text-[13px] font-medium" style="color: var(--text-primary);">
               Estrutura do edital
             </h2>
-            <button id="collapse-sidebar-left-btn" type="button" title="Recolher barra lateral para ícones" aria-label="Recolher barra lateral para ícones" class="gemini-menu-btn h-8 w-8 btn-ghost flex items-center justify-center" style="color: var(--text-primary);">
-              <svg class="gemini-menu-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
-                <line class="gemini-line-1" x1="4" y1="7" x2="20" y2="7" />
-                <line class="gemini-line-2" x1="4" y1="12" x2="20" y2="12" />
-                <line class="gemini-line-3" x1="4" y1="17" x2="20" y2="17" />
-              </svg>
-            </button>
+            <div class="flex items-center gap-1">
+              <button
+                id="btn-new-edital"
+                type="button"
+                title="Criar novo edital"
+                aria-label="Criar novo edital"
+                class="h-8 w-8 rounded-lg btn-ghost flex items-center justify-center transition-colors"
+                style="color: var(--text-primary);"
+              >
+                <span
+                  class="material-symbols-outlined"
+                  style="font-size: 19px; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;"
+                  aria-hidden="true"
+                >create_new_folder</span>
+              </button>
+              <button id="collapse-sidebar-left-btn" type="button" title="Recolher barra lateral para ícones" aria-label="Recolher barra lateral para ícones" class="gemini-menu-btn h-8 w-8 btn-ghost flex items-center justify-center" style="color: var(--text-primary);">
+                <svg class="gemini-menu-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+                  <line class="gemini-line-1" x1="4" y1="7" x2="20" y2="7" />
+                  <line class="gemini-line-2" x1="4" y1="12" x2="20" y2="12" />
+                  <line class="gemini-line-3" x1="4" y1="17" x2="20" y2="17" />
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div class="relative">
