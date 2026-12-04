@@ -3194,6 +3194,10 @@
             : `${matchedTopics} tópico(s) · ${matchedSubtopics} subtópico(s)`;
         } else {
           el.searchCountInfo.textContent = "46 tópicos · 179 subtópicos";
+          if (el.collapseAllBtn) {
+        const hasAnyOpen = state.openDisciplines.size > 0 || state.openTopics.size > 0;
+        el.collapseAllBtn.textContent = hasAnyOpen ? "Recolher" : "Expandir";
+      }
         }
       }
     }
@@ -4857,10 +4861,18 @@ Não escreva texto antes nem depois do bloco JSON.`;
         hideTopSearchResults();
       }
     });
-    if (el.collapseAllBtn) {
+   if (el.collapseAllBtn) {
       el.collapseAllBtn.addEventListener("click", () => {
-        state.openDisciplines.clear();
-        state.openTopics.clear();
+        const hasAnyOpen = state.openDisciplines.size > 0 || state.openTopics.size > 0;
+        if (hasAnyOpen) {
+          state.openDisciplines.clear();
+          state.openTopics.clear();
+        } else {
+          SYLLABUS.forEach(d => {
+            state.openDisciplines.add(d.id);
+            d.topics.forEach(t => state.openTopics.add(t.id));
+          });
+        }
         state.searchQuery = "";
         if (el.syllabusSearch) el.syllabusSearch.value = "";
         if (el.topSearchInput) el.topSearchInput.value = "";
