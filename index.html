@@ -5222,6 +5222,72 @@ Não escreva texto antes nem depois do bloco JSON.`;
         }
       });
     })();
+    // Atualiza o total de questões na mãe hierárquica (PC ACRE 2026) e controla o expandir/recolher
+    (function initEditalRoot() {
+      const rootBtn = document.getElementById("edital-root-btn");
+      const rootChevron = document.getElementById("edital-root-chevron");
+      const totalBadge = document.getElementById("edital-total-questions");
+      const treeEl = document.getElementById("syllabus-tree");
+      if (!rootBtn || !totalBadge || !treeEl) return;
+
+      function countFromNotebookList(list) {
+        return list.reduce((acc, nb) => {
+          if (!nb) return acc;
+          if (Array.isArray(nb.questions)) return acc + nb.questions.length;
+          if (typeof nb.totalQuestions === "number") return acc + nb.totalQuestions;
+          return acc;
+        }, 0);
+      }
+
+      function updateEditalTotalQuestions() {
+        let total = 0;
+
+        // 1. Tenta somar diretamente de state.notebooks (Array ou Objeto)
+        if (typeof state !== "undefined" && state.notebooks) {
+          const raw = Array.isArray(state.notebooks)
+            ? state.notebooks
+            : Object.values(state.notebooks).flat();
+          total = countFromNotebookList(raw);
+        }
+
+        // 2. Fallback: soma percorrendo o SYLLABUS com getNotebooksForItem
+        if (total === 0 && typeof SYLLABUS !== "undefined" && typeof getNotebooksForItem === "function") {
+          const seen = new Set();
+          const allNotebooks = [];
+          SYLLABUS.forEach(d => {
+            (d.topics || []).forEach(t => {
+              const ids = [t.id, ...(t.subtopics || []).map(s => s.id)];
+              ids.forEach(id => {
+                (getNotebooksForItem(id) || []).forEach(nb => {
+                  const key = nb.id || nb;
+                  if (!seen.has(key)) {
+                    seen.add(key);
+                    allNotebooks.push(nb);
+                  }
+                });
+              });
+            });
+          });
+          total = countFromNotebookList(allNotebooks);
+        }
+
+        totalBadge.textContent = `${total} ${total === 1 ? "questão" : "questões"}`;
+      }
+
+      // Alterna visibilidade de toda a estrutura do concurso
+      let isRootOpen = true;
+      rootBtn.addEventListener("click", () => {
+        isRootOpen = !isRootOpen;
+        treeEl.classList.toggle("hidden", !isRootOpen);
+        if (rootChevron) rootChevron.classList.toggle("rotated", isRootOpen);
+      });
+
+      // Atualiza automaticamente sempre que a árvore do edital for re-renderizada
+      const observer = new MutationObserver(() => updateEditalTotalQuestions());
+      observer.observe(treeEl, { childList: true, subtree: true });
+
+      updateEditalTotalQuestions();
+    })();
     
   </script>
 </body>
