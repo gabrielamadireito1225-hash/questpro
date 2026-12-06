@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
   <script>
@@ -1769,6 +1768,124 @@
       </div>
     </div>
   </aside>
+  <!-- ===================== MODAL: CRIAR NOVO EDITAL VIA IA ===================== -->
+  <div id="new-edital-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background-color: rgba(0, 0, 0, 0.55);">
+    <div class="surface-card rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden view-enter" style="box-shadow: var(--shadow-float);">
+      <!-- Cabeçalho -->
+      <div class="px-6 py-4 border-b flex items-center justify-between gap-4 shrink-0" style="border-color: var(--border);">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="material-symbols-outlined shrink-0" style="font-size: 20px; color: var(--accent);">create_new_folder</span>
+          <div class="min-w-0">
+            <h3 class="text-[16px] font-medium truncate" style="color: var(--text-primary);">Criar novo edital</h3>
+            <p class="text-[12px] truncate" style="color: var(--text-muted);">Gere matérias, assuntos e subitens com IA e importe na barra lateral</p>
+          </div>
+        </div>
+        <button id="close-new-edital-modal" type="button" aria-label="Fechar" class="h-8 w-8 rounded-lg btn-ghost flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Corpo rolável -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-5">
+        <!-- Nome do concurso + conteúdo bruto opcional -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="new-edital-name" class="block text-[12px] font-medium" style="color: var(--text-secondary);">
+              Nome do edital / concurso
+            </label>
+            <input
+              id="new-edital-name"
+              type="text"
+              placeholder="Ex.: Polícia Federal 2026 — Agente"
+              class="w-full h-9 rounded-lg px-3 text-[13px] border bg-transparent"
+              style="border-color: var(--border-strong); color: var(--text-primary);"
+            />
+          </div>
+          <div class="space-y-1.5">
+            <label for="new-edital-raw" class="block text-[12px] font-medium" style="color: var(--text-secondary);">
+              Conteúdo programático do edital (opcional)
+            </label>
+            <input
+              id="new-edital-raw"
+              type="text"
+              placeholder="Cole o texto do edital aqui para já incluir no prompt"
+              class="w-full h-9 rounded-lg px-3 text-[13px] border bg-transparent"
+              style="border-color: var(--border-strong); color: var(--text-primary);"
+            />
+          </div>
+        </div>
+
+        <!-- Passo 1 e Passo 2 lado a lado -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <!-- Passo 1: Prompt para a IA -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 pb-2 border-b" style="border-color: var(--border);">
+              <span class="keycap px-1.5 py-0.5 text-[11px] font-medium">Passo 1</span>
+              <span class="text-[13px] font-medium" style="color: var(--text-primary);">Prompt para estruturar matérias e assuntos</span>
+            </div>
+
+            <textarea
+              id="new-edital-prompt"
+              rows="11"
+              readonly
+              class="w-full rounded-lg p-3 font-mono text-[11.5px] leading-5 border bg-transparent resize-y"
+              style="border-color: var(--border-strong); color: var(--text-secondary);"
+            ></textarea>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-copy-edital-prompt" type="button" class="h-9 px-3.5 rounded-lg text-[13px] font-medium btn-accent flex items-center gap-1.5">
+                <span>Copiar prompt</span>
+              </button>
+              <button id="btn-open-gemini-edital" type="button" class="h-9 px-3.5 rounded-lg text-[13px] font-medium btn-secondary flex items-center gap-1.5">
+                <span>Copiar e abrir Gemini</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Passo 2: Importar JSON -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border);">
+              <div class="flex items-center gap-2">
+                <span class="keycap px-1.5 py-0.5 text-[11px] font-medium">Passo 2</span>
+                <span class="text-[13px] font-medium" style="color: var(--text-primary);">Colar resposta JSON da IA</span>
+              </div>
+              <button id="btn-edital-json-file" type="button" class="h-7 px-2.5 rounded-lg text-[12px] font-medium btn-secondary">
+                Arquivo .json
+              </button>
+              <input id="edital-json-file-input" type="file" accept="application/json,.json,.txt" class="hidden" />
+            </div>
+
+            <textarea
+              id="new-edital-json"
+              rows="11"
+              spellcheck="false"
+              placeholder="Cole aqui o bloco JSON retornado pelo Gemini com as matérias, tópicos e subtópicos"
+              class="w-full rounded-lg p-3 font-mono text-[11.5px] leading-5 border bg-transparent resize-y"
+              style="border-color: var(--border-strong); color: var(--text-primary);"
+            ></textarea>
+
+            <div id="new-edital-error" class="hidden rounded-lg border px-3 py-2 text-[12px]" style="background-color: var(--negative-soft); border-color: var(--negative-border); color: var(--negative);"></div>
+
+            <div class="flex items-center justify-between gap-2">
+              <button id="btn-save-new-edital" type="button" class="h-9 px-4 rounded-lg text-[13px] font-medium btn-primary">
+                Criar edital
+              </button>
+              <button id="btn-clear-edital-json" type="button" class="h-9 px-3 rounded-lg text-[12px] btn-ghost">
+                Limpar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ===================== MODAL DE CONFIRMAÇÃO ===================== -->
   <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background-color: rgba(0, 0, 0, 0.55);">
@@ -5238,73 +5355,413 @@ Não escreva texto antes nem depois do bloco JSON.`;
         }
       });
     })();
-    // Atualiza o total de questões na mãe hierárquica (PC ACRE 2026) e controla o expandir/recolher
-    (function initEditalRoot() {
-      const rootBtn = document.getElementById("edital-root-btn");
-      const rootChevron = document.getElementById("edital-root-chevron");
-      const totalBadge = document.getElementById("edital-total-questions");
-      const treeEl = document.getElementById("syllabus-tree");
-      if (!rootBtn || !totalBadge || !treeEl) return;
+        // Gerenciador de Editais (PC ACRE 2026 + Novos editais criados via IA)
+    (function initEditalManager() {
+      const EDITAIS_KEY = "questpro_custom_editais_v1";
+      const DEFAULT_EDITAL_ID = "edital-pc-acre-2026";
+      const DEFAULT_DISCIPLINES = SYLLABUS.slice();
 
-      function countFromNotebookList(list) {
-        return list.reduce((acc, nb) => {
-          if (!nb) return acc;
-          if (Array.isArray(nb.questions)) return acc + nb.questions.length;
-          if (typeof nb.totalQuestions === "number") return acc + nb.totalQuestions;
-          return acc;
-        }, 0);
+      const legacyRootBtn = document.getElementById("edital-root-btn");
+      const treeEl = document.getElementById("syllabus-tree");
+      const btnNewEdital = document.getElementById("btn-new-edital");
+      const modal = document.getElementById("new-edital-modal");
+      const closeBtn = document.getElementById("close-new-edital-modal");
+      const nameInput = document.getElementById("new-edital-name");
+      const rawInput = document.getElementById("new-edital-raw");
+      const promptPreview = document.getElementById("new-edital-prompt");
+      const btnCopyPrompt = document.getElementById("btn-copy-edital-prompt");
+      const btnOpenGemini = document.getElementById("btn-open-gemini-edital");
+      const jsonInput = document.getElementById("new-edital-json");
+      const fileBtn = document.getElementById("btn-edital-json-file");
+      const fileInput = document.getElementById("edital-json-file-input");
+      const errorBox = document.getElementById("new-edital-error");
+      const btnSave = document.getElementById("btn-save-new-edital");
+      const btnClear = document.getElementById("btn-clear-edital-json");
+
+      if (!legacyRootBtn || !treeEl) return;
+
+      // Container dinâmico para empilhar PC ACRE 2026 e novos editais
+      const listWrap = document.createElement("div");
+      listWrap.id = "editais-list-wrap";
+      listWrap.className = "space-y-1";
+      legacyRootBtn.parentNode.insertBefore(listWrap, legacyRootBtn);
+      legacyRootBtn.remove();
+
+      let customEditais = [];
+      let activeEditalId = DEFAULT_EDITAL_ID;
+      let isActiveTreeOpen = true;
+
+      function loadCustomEditais() {
+        try {
+          const raw = localStorage.getItem(EDITAIS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
       }
 
-      function updateEditalTotalQuestions() {
-        let total = 0;
+      function saveCustomEditais() {
+        try {
+          localStorage.setItem(EDITAIS_KEY, JSON.stringify(customEditais));
+        } catch (e) {}
+      }
 
-        // 1. Tenta somar diretamente de state.notebooks (Array ou Objeto)
-        if (typeof state !== "undefined" && state.notebooks) {
-          const raw = Array.isArray(state.notebooks)
-            ? state.notebooks
-            : Object.values(state.notebooks).flat();
-          total = countFromNotebookList(raw);
-        }
-
-        // 2. Fallback: soma percorrendo o SYLLABUS com getNotebooksForItem
-        if (total === 0 && typeof SYLLABUS !== "undefined" && typeof getNotebooksForItem === "function") {
-          const seen = new Set();
-          const allNotebooks = [];
-          SYLLABUS.forEach(d => {
-            (d.topics || []).forEach(t => {
-              const ids = [t.id, ...(t.subtopics || []).map(s => s.id)];
-              ids.forEach(id => {
-                (getNotebooksForItem(id) || []).forEach(nb => {
-                  const key = nb.id || nb;
-                  if (!seen.has(key)) {
-                    seen.add(key);
-                    allNotebooks.push(nb);
-                  }
-                });
-              });
+      function indexDisciplines(disciplines) {
+        disciplines.forEach(d => {
+          (d.topics || []).forEach(t => {
+            ITEM_INDEX[t.id] = {
+              id: t.id,
+              type: "topic",
+              disciplineId: d.id,
+              disciplineCode: d.code,
+              disciplineName: d.name,
+              disciplineShort: d.short,
+              topicCode: t.code,
+              topicTitle: t.title,
+              code: t.code,
+              title: t.title,
+              subtopicsSummary: (t.subtopics || []).map(s => `${s.code} ${s.title}`).join("; ")
+            };
+            (t.subtopics || []).forEach(s => {
+              ITEM_INDEX[s.id] = {
+                id: s.id,
+                type: "subtopic",
+                disciplineId: d.id,
+                disciplineCode: d.code,
+                disciplineName: d.name,
+                disciplineShort: d.short,
+                topicCode: t.code,
+                topicTitle: t.title,
+                code: s.code,
+                title: s.title,
+                subtopicsSummary: null
+              };
             });
           });
-          total = countFromNotebookList(allNotebooks);
-        }
-
-        totalBadge.textContent = `${total} ${total === 1 ? "questão" : "questões"}`;
+        });
       }
 
-      // Alterna visibilidade de toda a estrutura do concurso
-      let isRootOpen = true;
-      rootBtn.addEventListener("click", () => {
-        isRootOpen = !isRootOpen;
-        treeEl.classList.toggle("hidden", !isRootOpen);
-        if (rootChevron) rootChevron.classList.toggle("rotated", isRootOpen);
+      function getAllEditais() {
+        return [
+          { id: DEFAULT_EDITAL_ID, name: "PC ACRE 2026", isDefault: true, disciplines: DEFAULT_DISCIPLINES },
+          ...customEditais
+        ];
+      }
+
+      function getEditalStats(edital) {
+        const itemIds = new Set();
+        let topicsCount = 0;
+        let subtopicsCount = 0;
+        (edital.disciplines || []).forEach(d => {
+          (d.topics || []).forEach(t => {
+            topicsCount++;
+            itemIds.add(t.id);
+            (t.subtopics || []).forEach(s => {
+              subtopicsCount++;
+              itemIds.add(s.id);
+            });
+          });
+        });
+        let questionsCount = 0;
+        if (typeof state !== "undefined" && state.notebooks) {
+          Object.values(state.notebooks).forEach(nb => {
+            if (nb && itemIds.has(nb.itemId) && Array.isArray(nb.questions)) {
+              questionsCount += nb.questions.length;
+            }
+          });
+        }
+        return { topicsCount, subtopicsCount, questionsCount };
+      }
+
+      function syncActiveSearchCount() {
+        if (!el.searchCountInfo || (state.searchQuery || "").trim()) return;
+        const active = getAllEditais().find(e => e.id === activeEditalId) || getAllEditais()[0];
+        const st = getEditalStats(active);
+        el.searchCountInfo.textContent = `${st.topicsCount} tópicos · ${st.subtopicsCount} subtópicos`;
+      }
+
+      function activateEdital(editalId, toggleIfSame = false) {
+        const all = getAllEditais();
+        const target = all.find(e => e.id === editalId) || all[0];
+
+        if (toggleIfSame && activeEditalId === target.id) {
+          isActiveTreeOpen = !isActiveTreeOpen;
+        } else {
+          activeEditalId = target.id;
+          isActiveTreeOpen = true;
+          SYLLABUS.splice(0, SYLLABUS.length, ...target.disciplines);
+          state.openDisciplines.clear();
+          if (SYLLABUS[0]) state.openDisciplines.add(SYLLABUS[0].id);
+          state.openTopics.clear();
+          populateNotebooksDisciplineFilter();
+          renderSyllabusTree();
+        }
+        renderEditaisList();
+        syncActiveSearchCount();
+      }
+
+      function renderEditaisList() {
+        const all = getAllEditais();
+        listWrap.innerHTML = "";
+
+        all.forEach(edital => {
+          const isCurrent = edital.id === activeEditalId;
+          const st = getEditalStats(edital);
+
+          const rowWrap = document.createElement("div");
+          rowWrap.className = "space-y-1";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "w-full flex items-center justify-between gap-2 px-2 py-2 rounded-lg transition-colors btn-ghost";
+          if (isCurrent) btn.style.backgroundColor = "var(--bg-hover)";
+          btn.title = "Expandir ou recolher estrutura do concurso";
+
+          btn.innerHTML = `
+            <span class="flex items-center gap-1.5 min-w-0">
+              <span class="material-symbols-outlined shrink-0" style="font-size: 18px; color: var(--text-primary); font-variation-settings: 'FILL' ${isCurrent ? 1 : 0}, 'wght' 400, 'GRAD' 0, 'opsz' 20;" aria-hidden="true">book_5</span>
+              <span class="text-[12px] font-semibold tracking-wide uppercase truncate" style="color: var(--text-primary);">${edital.name}</span>
+            </span>
+            <span class="flex items-center gap-1 shrink-0">
+              <span class="font-mono text-[11px] tabular px-1.5 py-0.5 rounded" style="background-color: var(--bg-raised); color: var(--accent);">
+                ${st.questionsCount} ${st.questionsCount === 1 ? "questão" : "questões"}
+              </span>
+              ${!edital.isDefault ? `<span data-del-edital="${edital.id}" title="Excluir edital" class="w-5 h-5 rounded inline-flex items-center justify-center hover:opacity-80" style="color: var(--text-muted);">×</span>` : ""}
+            </span>
+          `;
+
+          btn.addEventListener("click", (e) => {
+            const delEl = e.target.closest("[data-del-edital]");
+            if (delEl) {
+              e.stopPropagation();
+              openConfirmModal(
+                "Excluir edital?",
+                `A estrutura de "${edital.name}" será removida da barra lateral.`,
+                "Excluir",
+                true,
+                () => {
+                  customEditais = customEditais.filter(x => x.id !== edital.id);
+                  saveCustomEditais();
+                  if (activeEditalId === edital.id) activateEdital(DEFAULT_EDITAL_ID, false);
+                  else renderEditaisList();
+                  showToast("Edital removido");
+                }
+              );
+              return;
+            }
+            activateEdital(edital.id, true);
+          });
+
+          rowWrap.appendChild(btn);
+
+          if (isCurrent) {
+            treeEl.classList.toggle("hidden", !isActiveTreeOpen);
+            rowWrap.appendChild(treeEl);
+          }
+
+          listWrap.appendChild(rowWrap);
+        });
+      }
+
+      // Prompt para a IA gerar matérias, tópicos e subtópicos
+      function updateNewEditalPrompt() {
+        if (!promptPreview) return;
+        const nome = (nameInput?.value || "").trim() || "NOME DO CONCURSO";
+        const bruto = (rawInput?.value || "").trim();
+
+        promptPreview.value = `Atue como especialista em organização de editais de concursos públicos brasileiros.
+Transforme o conteúdo programático do edital "${nome}" em uma estrutura hierárquica de Matérias (disciplinas), Tópicos (assuntos principais) e Subtópicos (subitens).
+
+${bruto ? `CONTEÚDO DO EDITAL:\n${bruto}\n` : "[COLE AQUI O CONTEÚDO PROGRAMÁTICO DO EDITAL ANTES DE ENVIAR]\n"}
+REGRAS DE FORMATO (OBRIGATÓRIO):
+- Responda APENAS com um único bloco de código JSON válido, pronto para eu colar no QuestPRO.
+- Use exatamente esta estrutura:
+{
+  "nome": "${nome}",
+  "disciplinas": [
+    {
+      "codigo": "1",
+      "nome": "NOME DA MATÉRIA",
+      "topicos": [
+        {
+          "codigo": "1",
+          "titulo": "Nome do tópico / assunto principal",
+          "subtopicos": [
+            { "codigo": "1.1", "titulo": "Nome do subitem" },
+            { "codigo": "1.2", "titulo": "Nome do segundo subitem" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+IMPORTANTE:
+- Todo tópico deve ter pelo menos 1 subtópico em "subtopicos" (se o edital não dividir um tópico em subitens, crie 1 subtópico com o mesmo título para permitir gerar cadernos de questões).
+- Não escreva texto antes nem depois do bloco JSON.`;
+      }
+
+      function parseEditalJson(rawText) {
+        const raw = String(rawText || "").trim();
+        if (!raw) throw new Error("Cole o JSON retornado pela IA antes de criar o edital.");
+
+        const candidates = [raw];
+        const fence = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        if (fence && fence[1]) candidates.push(fence[1].trim());
+        const firstBrace = raw.indexOf("{");
+        const lastBrace = raw.lastIndexOf("}");
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+          candidates.push(raw.slice(firstBrace, lastBrace + 1));
+        }
+
+        let parsed = null;
+        for (const txt of candidates) {
+          try { parsed = JSON.parse(txt); break; } catch (e) {}
+        }
+        if (!parsed) throw new Error("JSON inválido. Copie o bloco completo gerado pelo Gemini.");
+
+        const rawDiscs = Array.isArray(parsed)
+          ? parsed
+          : (parsed.disciplinas || parsed.materias || parsed.disciplines);
+
+        if (!Array.isArray(rawDiscs) || rawDiscs.length === 0) {
+          throw new Error("Não encontrei a lista de 'disciplinas' no JSON colado.");
+        }
+
+        const editalId = `ed_${Date.now()}`;
+        const editalName = (nameInput?.value || "").trim() || String(parsed.nome || parsed.name || "Novo Edital").trim();
+
+        const disciplines = rawDiscs.map((d, dIdx) => {
+          const dCode = String(d.codigo || d.code || (dIdx + 1));
+          const dName = String(d.nome || d.name || d.titulo || `Disciplina ${dIdx + 1}`).trim();
+          const dId = `${editalId}-d${dIdx + 1}`;
+          const rawTopics = d.topicos || d.assuntos || d.topics || d.itens || [];
+
+          const topics = rawTopics.map((t, tIdx) => {
+            const tCode = String(t.codigo || t.code || (tIdx + 1));
+            const tTitle = String(t.titulo || t.title || t.nome || `Tópico ${tIdx + 1}`).trim();
+            const tId = `${dId}-t${tIdx + 1}`;
+            const rawSubs = t.subtopicos || t.subitens || t.subtopics || [];
+
+            const subtopics = (rawSubs.length > 0 ? rawSubs : [{ codigo: `${tCode}.1`, titulo: tTitle }]).map((s, sIdx) => ({
+              id: `${tId}-s${sIdx + 1}`,
+              code: String(s.codigo || s.code || `${tCode}.${sIdx + 1}`),
+              title: String(typeof s === "string" ? s : (s.titulo || s.title || s.nome || `Subitem ${sIdx + 1}`)).trim()
+            }));
+
+            return { id: tId, code: tCode, title: tTitle, subtopics };
+          });
+
+          return { id: dId, code: dCode, name: dName.toUpperCase(), short: dName, topics };
+        });
+
+        return { id: editalId, name: editalName, createdAt: Date.now(), disciplines };
+      }
+
+      function openModal() {
+        if (!modal) return;
+        errorBox.classList.add("hidden");
+        jsonInput.value = "";
+        updateNewEditalPrompt();
+        modal.classList.remove("hidden");
+        if (nameInput) nameInput.focus();
+      }
+
+      function closeModal() {
+        if (modal) modal.classList.add("hidden");
+      }
+
+      if (btnNewEdital) btnNewEdital.addEventListener("click", openModal);
+      if (closeBtn) closeBtn.addEventListener("click", closeModal);
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+      if (nameInput) nameInput.addEventListener("input", updateNewEditalPrompt);
+      if (rawInput) rawInput.addEventListener("input", updateNewEditalPrompt);
+
+      if (btnCopyPrompt) {
+        btnCopyPrompt.addEventListener("click", () => {
+          const ok = copyTextToClipboard(promptPreview.value);
+          showToast(ok ? "Prompt do edital copiado!" : "Não foi possível copiar");
+        });
+      }
+      if (btnOpenGemini) {
+        btnOpenGemini.addEventListener("click", () => {
+          copyTextToClipboard(promptPreview.value);
+          window.open("https://gemini.google.com/app", "_blank", "noopener,noreferrer");
+          showToast("Prompt copiado! Cole no Gemini");
+        });
+      }
+      if (btnClear) {
+        btnClear.addEventListener("click", () => {
+          jsonInput.value = "";
+          errorBox.classList.add("hidden");
+          jsonInput.focus();
+        });
+      }
+      if (fileBtn && fileInput) {
+        fileBtn.addEventListener("click", () => fileInput.click());
+        fileInput.addEventListener("change", (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            jsonInput.value = String(reader.result || "");
+            btnSave.click();
+          };
+          reader.readAsText(file);
+          e.target.value = "";
+        });
+      }
+
+      if (btnSave) {
+        btnSave.addEventListener("click", () => {
+          errorBox.classList.add("hidden");
+          try {
+            const newEdital = parseEditalJson(jsonInput.value);
+            customEditais.push(newEdital);
+            indexDisciplines(newEdital.disciplines);
+            saveCustomEditais();
+            closeModal();
+            if (nameInput) nameInput.value = "";
+            if (rawInput) rawInput.value = "";
+            activateEdital(newEdital.id, false);
+            showToast(`Edital "${newEdital.name}" criado!`);
+          } catch (err) {
+            errorBox.textContent = err.message || "Erro ao importar edital.";
+            errorBox.classList.remove("hidden");
+          }
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+          closeModal();
+        }
       });
 
-      // Atualiza automaticamente sempre que a árvore do edital for re-renderizada
-      const observer = new MutationObserver(() => updateEditalTotalQuestions());
-      observer.observe(treeEl, { childList: true, subtree: true });
+      // Inicialização: carrega editais salvos e observa mudanças na árvore para manter os contadores atualizados
+      customEditais = loadCustomEditais();
+      customEditais.forEach(ed => indexDisciplines(ed.disciplines || []));
+      renderEditaisList();
+      syncActiveSearchCount();
 
-      updateEditalTotalQuestions();
+      const observer = new MutationObserver(() => {
+        const badges = listWrap.querySelectorAll("button .font-mono");
+        const all = getAllEditais();
+        all.forEach((ed, idx) => {
+          if (badges[idx]) {
+            const c = getEditalStats(ed).questionsCount;
+            badges[idx].textContent = `${c} ${c === 1 ? "questão" : "questões"}`;
+          }
+        });
+        syncActiveSearchCount();
+      });
+      observer.observe(treeEl, { childList: true, subtree: true });
     })();
-    
   </script>
 </body>
 </html>
